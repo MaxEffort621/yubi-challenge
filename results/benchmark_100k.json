@@ -1,0 +1,17 @@
+{
+  "benchmark": "aegis-concurrent-in-process-v1",
+  "conversations_requested": 100000,
+  "conversations_completed": 100000,
+  "workers": 8,
+  "wall_time_seconds": 5.448,
+  "throughput_conversations_per_second": 18355.45,
+  "latency_ms": {
+    "p50": 0.0358,
+    "p95": 0.0709,
+    "p99": 0.1193,
+    "mean": 0.3065
+  },
+  "invariants_verified": 100000,
+  "failures": 0,
+  "note": "Synthetic local in-process benchmark; not an API/network or production-capacity result."
+}

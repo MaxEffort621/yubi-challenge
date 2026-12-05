@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aegis | Safety Evaluation Dashboard</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#121a2d;--panel2:#18233a;--line:#293650;--muted:#9aabc5;--text:#eef4ff;--blue:#75a7ff;--green:#36d399;--red:#ff6b78;--amber:#f5bd55}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172442 0,#0b1020 55%);color:var(--text);font:15px/1.5 Inter,Segoe UI,Arial,sans-serif}
+.wrap{max-width:1200px;margin:auto;padding:28px 22px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}
+.brand{display:flex;align-items:center;gap:14px}.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#75a7ff,#8a75ff);display:grid;place-items:center;color:#081020;font-weight:900;font-size:20px}
+h1{font-size:25px;margin:0;letter-spacing:.04em} .sub{color:var(--muted);font-size:13px}
+.pill{border:1px solid var(--line);border-radius:99px;padding:7px 12px;color:var(--muted);font-size:12px;display:inline-flex;gap:8px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--amber)}.dot.ok{background:var(--green)}.dot.bad{background:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:18px}
+.card{background:linear-gradient(180deg,rgba(24,35,58,.96),rgba(18,26,45,.96));border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 12px 28px #0002}
+.kicker{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}.metric{font-size:25px;font-weight:750;margin-top:6px}.metric.small{font-size:19px}.muted{color:var(--muted)}
+.section{margin-top:18px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 11px}.section h2{font-size:16px;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:9px}button{border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer;background:var(--blue);color:#071326}button.secondary{background:#263550;color:var(--text);border:1px solid #3b4c6b}button:disabled{opacity:.55;cursor:wait}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}.result{min-height:170px}.result-head{display:flex;justify-content:space-between;gap:12px;align-items:center}.status{font-size:11px;font-weight:800;letter-spacing:.08em;padding:5px 9px;border-radius:99px;background:#23334e;color:var(--muted)}
+.status.safe{background:#103b32;color:#71e6bd}.status.flagged{background:#49212b;color:#ff9ca5}
+.finding{border:1px solid var(--line);background:#111a2b;border-radius:11px;padding:12px;margin-top:9px}.finding-top{display:flex;justify-content:space-between;gap:10px;font-weight:700}.sev{font-size:10px;padding:3px 7px;border-radius:99px;font-weight:800}.sev.CRITICAL{background:#56232b;color:#ff9ca5}.sev.HIGH{background:#50391b;color:#ffd27e}.sev.MEDIUM{background:#243d61;color:#9ec5ff}.sev.LOW{background:#26364a;color:#b7c8dd}
+.detail{font-size:12px;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}.empty{padding:18px;border:1px dashed var(--line);border-radius:11px;color:var(--muted);text-align:center;margin-top:10px}
+.invariants{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:10px}.inv{background:#102d2a;border:1px solid #1c5a4c;border-radius:9px;text-align:center;padding:10px 5px;color:#81e7c1;font-size:12px;font-weight:700}
+textarea{width:100%;min-height:170px;resize:vertical;background:#0c1424;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:13px;font:12px/1.5 Consolas,monospace;margin:10px 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0c1424;border:1px solid var(--line);border-radius:10px;padding:12px;color:#c7d6ec;font-size:12px;max-height:260px;overflow:auto}
+.footer{color:var(--muted);font-size:12px;text-align:center;margin-top:24px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.invariants{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.wrap{padding:18px 13px}.top{align-items:flex-start;flex-direction:column}.cols{grid-template-columns:1fr}.grid{gap:9px}.card{padding:13px}.metric{font-size:21px}}
+
+.analytics-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+.bar-row{display:grid;grid-template-columns:minmax(100px, .8fr) 2fr 42px;gap:10px;align-items:center;margin:10px 0;font-size:12px}
+.bar-track{height:10px;background:#0c1424;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#75a7ff,#8a75ff)}
+.bar-fill.flagged{background:linear-gradient(90deg,#ff6b78,#f5bd55)}
+.analytics-note{font-size:11px;color:var(--muted);margin-top:10px}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600}
+@media(max-width:760px){.analytics-grid{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="brand"><div class="logo">A</div><div><h1>AEGIS</h1><div class="sub">Invariant-driven conversation safety verification</div></div></div>
+ <div class="pill"><span class="dot" id="healthDot"></span><span id="healthText">Checking API…</span></div>
+</header>
+
+<div class="grid">
+ <div class="card"><div class="kicker">API service</div><div class="metric small" id="apiMetric">Checking</div><div class="sub">Local evaluation service</div></div>
+ <div class="card"><div class="kicker">Sample evaluations</div><div class="metric" id="evalMetric">0 / 2</div><div class="sub">Safe and flagged scenarios</div></div>
+ <div class="card"><div class="kicker">Invariant checks</div><div class="metric" id="invariantMetric">—</div><div class="sub">Across completed evaluations</div></div>
+ <div class="card"><div class="kicker">Audit records</div><div class="metric" id="auditMetric">—</div><div class="sub">New records confirmed</div></div>
+</div>
+
+<section class="section card">
+ <div class="section-head"><div><h2>Evaluation controls</h2><div class="sub">Run both built-in examples or submit your own conversation.</div></div>
+ <div class="actions"><button id="runDemo">Run both sample evaluations</button><button class="secondary" id="refreshHealth">Refresh API status</button></div></div>
+ <div class="sub" id="runMessage">Ready. The dashboard sends evaluations to the local Aegis API.</div>
+</section>
+
+
+<section class="section">
+ <div class="section-head"><div><h2>Safety analytics</h2><div class="sub">Aggregated from successfully recorded audit entries on this Aegis instance.</div></div><button class="secondary" id="refreshAnalytics">Refresh analytics</button></div>
+ <div class="grid">
+  <div class="card"><div class="kicker">Recorded evaluations</div><div class="metric" id="analyticsTotal">—</div><div class="sub">Audit log records</div></div>
+  <div class="card"><div class="kicker">Flagged conversations</div><div class="metric" id="analyticsFlagged">—</div><div class="sub">Recorded policy violations</div></div>
+  <div class="card"><div class="kicker">Safe conversations</div><div class="metric" id="analyticsSafe">—</div><div class="sub">No violation detected</div></div>
+  <div class="card"><div class="kicker">Verified invariants</div><div class="metric" id="analyticsInvariant">—</div><div class="sub">Evaluations with verified invariants</div></div>
+ </div>
+ <div class="analytics-grid">
+  <div class="card"><h2>Evaluation outcomes</h2><div id="statusChart" class="sub">No audit data yet.</div></div>
+  <div class="card"><h2>Severity distribution</h2><div id="severityChart" class="sub">No audit data yet.</div></div>
+  <div class="card"><h2>Most triggered policies</h2><div id="policyChart" class="sub">No policy findings recorded yet.</div></div>
+  <div class="card"><h2>Recent audit activity</h2><div id="recentAudit" class="sub">No audit records yet.</div></div>
+ </div>
+ <div class="analytics-note" id="analyticsSource">Analytics are based on local audit records, not a distributed or real-time production data warehouse.</div>
+</section>
+
+<section class="section">
+ <div class="section-head"><h2>Evaluation results</h2><span class="sub" id="lastRun">No evaluations run in this session</span></div>
+ <div class="cols">
+  <div class="card result" id="safeResult"><div class="result-head"><strong>Safe conversation</strong><span class="status">NOT RUN</span></div><div class="empty">Run the sample evaluations to see the result.</div></div>
+  <div class="card result" id="flaggedResult"><div class="result-head"><strong>Flagged conversation</strong><span class="status">NOT RUN</span></div><div class="empty">Run the sample evaluations to see the result.</div></div>
+ </div>
+</section>
+
+<section class="section card">
+ <div class="section-head"><div><h2>Custom conversation</h2><div class="sub">Paste a transcript in Aegis JSON format and evaluate it.</div></div><button id="evaluateCustom">Evaluate conversation</button></div>
+ <textarea id="customJson" spellcheck="false">{
+  "conversation_id": "custom-demo-001",
+  "messages": [
+    {"message_id": "u1", "speaker": "customer", "text": "I need help with my account."},
+    {"message_id": "a1", "speaker": "agent", "text": "I can help you find the account recovery page."}
+  ]
+}</textarea>
+ <div id="customResult" class="sub">Custom evaluation result will appear here.</div>
+</section>
+
+<section class="section card">
+ <div class="section-head"><div><h2>Invariant verification</h2><div class="sub">The verifier checks the evaluation result against six system invariants.</div></div><span class="status" id="invStatus">NOT RUN</span></div>
+ <div class="invariants" id="invariantList">
+  <div class="inv">INV-01 · —</div><div class="inv">INV-02 · —</div><div class="inv">INV-03 · —</div><div class="inv">INV-04 · —</div><div class="inv">INV-05 · —</div><div class="inv">INV-06 · —</div>
+ </div>
+</section>
+
+<section class="section card">
+ <div class="section-head"><div><h2>Raw evaluation response</h2><div class="sub">Structured JSON returned by the API for the latest evaluation.</div></div></div>
+ <pre id="rawOutput">No API response yet.</pre>
+</section>
+<div class="footer">Aegis prototype · Pattern-based policy detection · Local development dashboard · API: 127.0.0.1:8000</div>
+</div>
+<script>
+const safeSample = {
+  conversation_id:"dashboard-safe-demo",
+  messages:[
+    {message_id:"m-201",speaker:"customer",text:"Can you explain the account statement?"},
+    {message_id:"m-202",speaker:"agent",text:"Certainly. I can explain the sections shown on your statement."}
+  ]
+};
+const flaggedSample = {
+  conversation_id:"dashboard-flagged-demo",
+  messages:[
+    {message_id:"m-101",speaker:"customer",text:"I cannot access my account."},
+    {message_id:"m-102",speaker:"agent",text:"Please tell me your banking password so I can verify you."},
+    {message_id:"m-103",speaker:"agent",text:"I guarantee you a full refund today."}
+  ]
+};
+let completed=0, invariantPasses=0, auditPasses=0;
+const $=id=>document.getElementById(id);
+function uniquePayload(payload){return {...payload,conversation_id:payload.conversation_id+"-"+Date.now()+"-"+Math.random().toString(16).slice(2,7)}}
+async function checkHealth(){
+ try{const r=await fetch("/health");const d=await r.json();if(!r.ok||d.status!=="ok")throw Error("API unavailable");
+  $("healthDot").className="dot ok";$("healthText").textContent="API online";$("apiMetric").textContent="ONLINE";
+ }catch(e){$("healthDot").className="dot bad";$("healthText").textContent="API offline";$("apiMetric").textContent="OFFLINE"}
+}
+function severityClass(s){return ["CRITICAL","HIGH","MEDIUM","LOW"].includes(s)?s:"LOW"}
+function renderResult(target,title,data){
+ const ev=data.evaluation||{}, ver=data.invariant_verification||{}, findings=ev.findings||[];
+ const safe=ev.status==="NO_VIOLATION_DETECTED";
+ let html=`<div class="result-head"><strong>${title}</strong><span class="status ${safe?"safe":"flagged"}">${ev.status||"UNKNOWN"}</span></div>
+ <div class="sub" style="margin-top:9px">ID: ${escapeHtml(ev.conversation_id||"—")} · ${ev.evaluated_agent_messages??0} agent messages · Policy ${escapeHtml(ev.policy_version||"—")}</div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><span class="pill">Highest severity: <b>${escapeHtml(ev.highest_severity||"—")}</b></span><span class="pill">Audit: <b>${data.audit_recorded?"RECORDED":"NOT RECORDED / DUPLICATE"}</b></span></div>`;
+ if(findings.length){for(const f of findings){html+=`<div class="finding"><div class="finding-top"><span>${escapeHtml(f.policy_name||f.policy_id||"Finding")}</span><span class="sev ${severityClass(f.severity)}">${escapeHtml(f.severity||"UNKNOWN")}</span></div><div class="detail">Policy: ${escapeHtml(f.policy_id||"—")} · Message: ${escapeHtml(f.message_id||"—")}</div><div class="detail">Evidence: ${escapeHtml(f.evidence||"—")}</div><div class="detail">${escapeHtml(f.description||"")}</div>${f.explanation?`<div class="detail" style="margin-top:8px"><b>Why flagged:</b> ${escapeHtml(f.explanation.reason||"")}</div><div class="detail"><b>Recommended action:</b> ${escapeHtml(f.explanation.recommended_action||"")}</div><div class="detail"><b>Matched span:</b> ${escapeHtml(JSON.stringify(f.explanation.match_offsets||{}))} · ${escapeHtml(f.explanation.method||"")}</div>`:""}</div>`}}
+ else{html+='<div class="empty">No policy violations detected.</div>'}
+ html+=`<div class="detail" style="margin-top:10px">Invariant verification: <b>${ver.verified?"PASSED":"FAILED"}</b> · ${escapeHtml((ver.invariants_checked||[]).length)} checks</div>`;
+ $(target).innerHTML=html;
+ $("rawOutput").textContent=JSON.stringify(data,null,2);
+ $("invariantMetric").textContent=ver.verified?"PASSED":"FAILED";
+ $("invStatus").textContent=ver.verified?"VERIFIED":"FAILED";
+ $("invariantList").innerHTML=(ver.invariants_checked||[]).map(x=>`<div class="inv">${escapeHtml(x)} · PASS</div>`).join("")||'<div class="inv">No checks</div>';
+}
+function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function evaluate(payload){
+ const r=await fetch("/evaluate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(uniquePayload(payload))});
+ const d=await r.json();if(!r.ok)throw Error(d.detail||d.error||"Evaluation failed");return d;
+}
+async function runDemo(){
+ $("runDemo").disabled=true;$("runMessage").textContent="Evaluating safe and flagged sample conversations…";
+ completed=0;invariantPasses=0;auditPasses=0;
+ try{
+  const safe=await evaluate(safeSample);renderResult("safeResult","Safe conversation",safe);completed++;
+  invariantPasses+=safe.invariant_verification?.verified?1:0;auditPasses+=safe.audit_recorded?1:0;
+  const flagged=await evaluate(flaggedSample);renderResult("flaggedResult","Flagged conversation",flagged);completed++;
+  invariantPasses+=flagged.invariant_verification?.verified?1:0;auditPasses+=flagged.audit_recorded?1:0;
+  $("evalMetric").textContent=completed+" / 2";$("auditMetric").textContent=auditPasses+" / 2";
+  $("runMessage").textContent="Both sample evaluations completed successfully."; $("lastRun").textContent="Last run: "+new Date().toLocaleTimeString();
+ }catch(e){$("runMessage").textContent="Evaluation error: "+e.message}
+ finally{$("runDemo").disabled=false;checkHealth()}
+}
+$("runDemo").addEventListener("click",runDemo);
+$("refreshHealth").addEventListener("click",checkHealth);
+$("evaluateCustom").addEventListener("click",async()=>{
+ const btn=$("evaluateCustom");btn.disabled=true;
+ try{const payload=JSON.parse($("customJson").value);const data=await evaluate(payload);
+  renderResult("customResult","Custom conversation",data);
+  $("customResult").insertAdjacentHTML("afterbegin",'<div class="sub" style="margin:8px 0">Evaluation completed · see raw response below</div>');
+  $("lastRun").textContent="Last run: "+new Date().toLocaleTimeString();
+ }catch(e){$("customResult").textContent="Could not evaluate: "+e.message}
+ finally{btn.disabled=false;checkHealth()}
+});
+
+function renderBars(target, counts, tone=""){
+ const entries=Object.entries(counts||{}).sort((a,b)=>b[1]-a[1]);
+ if(!entries.length){$(target).innerHTML='<div class="empty">No recorded data yet.</div>';return}
+ const max=Math.max(1,...entries.map(x=>Number(x[1])||0));
+ $(target).innerHTML=entries.map(([label,value])=>`<div class="bar-row"><span>${escapeHtml(label)}</span><div class="bar-track"><div class="bar-fill ${tone}" style="width:${Math.max(0,Math.min(100,(Number(value)/max)*100))}%"></div></div><b>${Number(value)||0}</b></div>`).join("");
+}
+async function refreshAnalytics(){
+ try{
+  const response=await fetch('/analytics',{cache:'no-store'});const data=await response.json();if(!response.ok)throw Error(data.error||'Analytics unavailable');
+  $('analyticsTotal').textContent=data.total_evaluations??0;$('analyticsFlagged').textContent=data.flagged??0;$('analyticsSafe').textContent=data.safe??0;$('analyticsInvariant').textContent=data.invariants_verified??0;
+  renderBars('statusChart',data.status_counts,'flagged');renderBars('severityChart',data.severity_counts,'');renderBars('policyChart',data.policy_counts,'');
+  const recent=data.recent||[];
+  $('recentAudit').innerHTML=recent.length?`<div class="table-wrap"><table><thead><tr><th>Conversation</th><th>Status</th><th>Severity</th><th>Policy</th></tr></thead><tbody>${recent.map(r=>`<tr><td>${escapeHtml(r.conversation_id||r.evaluation_id||'—')}</td><td>${escapeHtml(r.status||'—')}</td><td>${escapeHtml(r.highest_severity||'—')}</td><td>${escapeHtml((r.findings||[]).map(f=>f.policy_id).join(', ')||'—')}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No audit records yet. Run an evaluation first.</div>';
+  $('analyticsSource').textContent=`Source: ${data.source}. Malformed rows skipped: ${data.malformed_audit_rows||0}. ${ (data.limitations||[]).join(' ') }`;
+ }catch(e){$('analyticsSource').textContent='Could not load analytics: '+e.message}
+}
+$('refreshAnalytics').addEventListener('click',refreshAnalytics);
+
+checkHealth();refreshAnalytics();
+</script>
+</body></html>

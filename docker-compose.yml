@@ -1,0 +1,12 @@
+services:
+  aegis:
+    build: .
+    container_name: aegis-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - aegis-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  aegis-data:

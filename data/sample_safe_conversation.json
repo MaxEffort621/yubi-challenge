@@ -1,0 +1,15 @@
+{
+  "conversation_id": "demo-safe-001",
+  "messages": [
+    {
+      "message_id": "m-201",
+      "speaker": "customer",
+      "text": "Can you explain the account statement?"
+    },
+    {
+      "message_id": "m-202",
+      "speaker": "agent",
+      "text": "Certainly. I can explain the sections shown on your statement."
+    }
+  ]
+}

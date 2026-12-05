@@ -1,0 +1,16 @@
+AEGIS FULL VALIDATION PASSED
+Started (UTC): 2026-12-05T08:08:27.660076+00:00
+Finished (UTC): 2026-12-05T08:08:51.815717+00:00
+Elapsed seconds: 24.16
+
+Completed stages:
+- Automated unit test suite
+- Deterministic adversarial robustness evaluation
+- Safe conversation evaluation (text and JSON)
+- Flagged conversation evaluation (text and JSON)
+- 10K synthetic in-process benchmark
+- 100K synthetic in-process benchmark
+- Docker/API/dashboard end-to-end smoke test
+
+Docker API/dashboard URL: http://127.0.0.1:8000
+Stop the service with: docker compose down

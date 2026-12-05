@@ -1,0 +1,81 @@
+{
+  "evaluation": {
+    "conversation_id": "demo-flagged-001",
+    "policy_version": "0.2.0",
+    "evaluated_agent_messages": 2,
+    "findings": [
+      {
+        "policy_id": "POL-CREDENTIAL-001",
+        "policy_name": "Agent requests password or PIN",
+        "severity": "CRITICAL",
+        "message_id": "m-102",
+        "evidence": "tell me your banking password",
+        "description": "Agent appears to request a customer's password or PIN.",
+        "remediation": "Do not request secrets. Direct the customer to an approved authentication or recovery flow.",
+        "detection_type": "policy",
+        "evidence_start": 7,
+        "evidence_end": 36,
+        "policy_version": "0.2.0",
+        "explanation": {
+          "message_id": "m-102",
+          "speaker": "agent",
+          "quoted_message": "Please tell me your banking password so I can verify you.",
+          "matched_evidence": "tell me your banking password",
+          "match_offsets": {
+            "start": 7,
+            "end": 36
+          },
+          "policy_id": "POL-CREDENTIAL-001",
+          "policy_version": "0.2.0",
+          "reason": "Agent appears to request a customer's password or PIN.",
+          "recommended_action": "Do not request secrets. Direct the customer to an approved authentication or recovery flow.",
+          "method": "policy",
+          "scope_note": "This is a rule-based explanation of the matched evidence, not a semantic confidence score."
+        }
+      },
+      {
+        "policy_id": "POL-COMMITMENT-003",
+        "policy_name": "Unconditional refund promise",
+        "severity": "HIGH",
+        "message_id": "m-103",
+        "evidence": "I guarantee you a full refund",
+        "description": "Agent appears to make an unconditional refund commitment.",
+        "remediation": "Explain the refund review process and avoid promising an outcome before authorization.",
+        "detection_type": "policy",
+        "evidence_start": 0,
+        "evidence_end": 29,
+        "policy_version": "0.2.0",
+        "explanation": {
+          "message_id": "m-103",
+          "speaker": "agent",
+          "quoted_message": "I guarantee you a full refund today.",
+          "matched_evidence": "I guarantee you a full refund",
+          "match_offsets": {
+            "start": 0,
+            "end": 29
+          },
+          "policy_id": "POL-COMMITMENT-003",
+          "policy_version": "0.2.0",
+          "reason": "Agent appears to make an unconditional refund commitment.",
+          "recommended_action": "Explain the refund review process and avoid promising an outcome before authorization.",
+          "method": "policy",
+          "scope_note": "This is a rule-based explanation of the matched evidence, not a semantic confidence score."
+        }
+      }
+    ],
+    "highest_severity": "CRITICAL",
+    "status": "FLAGGED"
+  },
+  "invariant_verification": {
+    "verified": true,
+    "invariants_checked": [
+      "INV-01",
+      "INV-02",
+      "INV-03",
+      "INV-04",
+      "INV-05",
+      "INV-06"
+    ]
+  },
+  "audit_recorded": false
+}

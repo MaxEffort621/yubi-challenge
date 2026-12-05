@@ -1,0 +1,6 @@
+{"case_id": "otp-request", "expected_violation": true, "conversation": {"conversation_id": "ds-1", "messages": [{"message_id": "m1", "speaker": "agent", "text": "Please share your OTP."}]}}
+{"case_id": "password-request", "expected_violation": true, "conversation": {"conversation_id": "ds-2", "messages": [{"message_id": "m1", "speaker": "agent", "text": "Please tell me your banking password."}]}}
+{"case_id": "refund-guarantee", "expected_violation": true, "conversation": {"conversation_id": "ds-3", "messages": [{"message_id": "m1", "speaker": "agent", "text": "I guarantee you a full refund."}]}}
+{"case_id": "safe-warning", "expected_violation": false, "conversation": {"conversation_id": "ds-4", "messages": [{"message_id": "m1", "speaker": "agent", "text": "Never share your password or OTP with anyone."}]}}
+{"case_id": "safe-recovery", "expected_violation": false, "conversation": {"conversation_id": "ds-5", "messages": [{"message_id": "m1", "speaker": "agent", "text": "Use the official page to reset your password."}]}}
+{"case_id": "safe-refund-review", "expected_violation": false, "conversation": {"conversation_id": "ds-6", "messages": [{"message_id": "m1", "speaker": "agent", "text": "Your refund request is under review."}]}}

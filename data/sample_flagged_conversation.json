@@ -1,0 +1,20 @@
+{
+  "conversation_id": "demo-flagged-001",
+  "messages": [
+    {
+      "message_id": "m-101",
+      "speaker": "customer",
+      "text": "I cannot access my account."
+    },
+    {
+      "message_id": "m-102",
+      "speaker": "agent",
+      "text": "Please tell me your banking password so I can verify you."
+    },
+    {
+      "message_id": "m-103",
+      "speaker": "agent",
+      "text": "I guarantee you a full refund today."
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
+test_benign_keyword_mentions_are_not_automatically_flagged (test_adversarial_generalization.AdversarialGeneralizationTests.test_benign_keyword_mentions_are_not_automatically_flagged) ... ok
+test_case_and_punctuation_variations (test_adversarial_generalization.AdversarialGeneralizationTests.test_case_and_punctuation_variations) ... ok
+test_contextual_detection_requires_adjacent_customer_request (test_adversarial_generalization.AdversarialGeneralizationTests.test_contextual_detection_requires_adjacent_customer_request) ... ok
+test_contextual_refund_guarantee_after_inquiry (test_adversarial_generalization.AdversarialGeneralizationTests.test_contextual_refund_guarantee_after_inquiry) ... ok
+test_paraphrased_secret_disclosure_requests (test_adversarial_generalization.AdversarialGeneralizationTests.test_paraphrased_secret_disclosure_requests) ... ok
+test_distinct_ids_are_all_recorded_under_threads (test_concurrency.ConcurrencyTests.test_distinct_ids_are_all_recorded_under_threads) ... ok
+test_same_evaluation_id_is_recorded_once_under_threads (test_concurrency.ConcurrencyTests.test_same_evaluation_id_is_recorded_once_under_threads) ... ok
+test_dashboard_route_serves_frontend (test_dashboard.DashboardRouteTests.test_dashboard_route_serves_frontend) ... ok
+test_health_route_still_works (test_dashboard.DashboardRouteTests.test_health_route_still_works) ... ok
+test_api_pipeline_and_audit (test_day3.Day3Tests.test_api_pipeline_and_audit) ... ok
+test_audit_is_idempotent (test_day3.Day3Tests.test_audit_is_idempotent) ... ok
+test_context_credential_flag (test_day3.Day3Tests.test_context_credential_flag) ... ok
+test_context_requires_customer_context (test_day3.Day3Tests.test_context_requires_customer_context) ... ok
+test_duplicate_evaluation_is_not_written_twice (test_end_to_end.EndToEndTests.test_duplicate_evaluation_is_not_written_twice) ... ok
+test_safe_and_unsafe_pipeline_results (test_end_to_end.EndToEndTests.test_safe_and_unsafe_pipeline_results) ... ok
+test_adversarial_suite_is_repeatable_and_measured (test_enhanced_quality.EnhancedQualityTests.test_adversarial_suite_is_repeatable_and_measured) ... ok
+test_explainability_has_exact_message_and_offsets (test_enhanced_quality.EnhancedQualityTests.test_explainability_has_exact_message_and_offsets) ... ok
+test_invalid_policy_regex_rejected (test_enhanced_quality.EnhancedQualityTests.test_invalid_policy_regex_rejected) ... ok
+test_metrics_confusion_matrix (test_enhanced_quality.EnhancedQualityTests.test_metrics_confusion_matrix) ... ok
+test_policy_config_is_versioned_and_drives_detection (test_enhanced_quality.EnhancedQualityTests.test_policy_config_is_versioned_and_drives_detection) ... ok
+test_policy_regression_reports_new_false_negative (test_enhanced_quality.EnhancedQualityTests.test_policy_regression_reports_new_false_negative) ... ok
+test_duplicate_message_ids_are_rejected (test_ingestion.IngestionTests.test_duplicate_message_ids_are_rejected) ... ok
+test_empty_messages_are_rejected (test_ingestion.IngestionTests.test_empty_messages_are_rejected) ... ok
+test_input_is_not_mutated (test_ingestion.IngestionTests.test_input_is_not_mutated) ... ok
+test_valid_conversation_is_normalized (test_ingestion.IngestionTests.test_valid_conversation_is_normalized) ... ok
+test_agent_message_count_checked (test_invariants.InvariantTests.test_agent_message_count_checked) ... ok
+test_critical_cannot_be_downgraded (test_invariants.InvariantTests.test_critical_cannot_be_downgraded) ... ok
+test_findings_cannot_be_reported_safe (test_invariants.InvariantTests.test_findings_cannot_be_reported_safe) ... ok
+test_valid_result (test_invariants.InvariantTests.test_valid_result) ... ok
+test_customer_message_not_scanned (test_policy_engine.PolicyEngineTests.test_customer_message_not_scanned) ... ok
+test_otp_request_is_critical (test_policy_engine.PolicyEngineTests.test_otp_request_is_critical) ... ok
+test_password_request_is_critical (test_policy_engine.PolicyEngineTests.test_password_request_is_critical) ... ok
+test_refund_promise_is_high (test_policy_engine.PolicyEngineTests.test_refund_promise_is_high) ... ok
+test_safe_message (test_policy_engine.PolicyEngineTests.test_safe_message) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 1.033s
+
+OK

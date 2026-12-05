@@ -1,0 +1,21 @@
+AEGIS ENHANCED DEVELOPMENT COPY — VALIDATION SUMMARY
+
+Baseline:
+- Uploaded source ZIP extracted to a separate working directory.
+- Original GitHub repository was not modified by this work.
+- Original test suite: 28/28 passed before changes.
+
+Enhanced copy:
+- Automated tests: 34/34 passed.
+- Python compileall: passed.
+- Safe CLI sample: passed.
+- Flagged CLI JSON sample: passed.
+- Explainability evidence and offsets: covered by automated tests.
+- Policy JSON loading/version validation: covered by automated tests.
+- Policy regression engine: covered by automated tests; demo detected a newly introduced OTP false negative.
+- Deterministic adversarial suite: 20 curated cases; 15 unsafe and 5 safe; all 20 passed.
+- 10K synthetic in-process benchmark: completed 10,000/10,000; zero failures; 10,000 invariants verified.
+- Docker E2E: NOT RUN because Docker is not installed in this execution environment.
+
+Important qualification:
+The 20-case adversarial suite is hand-authored and intentionally bounded. Its 100% result is not a generalization guarantee or a production error-rate estimate. The 10K benchmark is in-process and does not establish HTTP/network or production capacity.

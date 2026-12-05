@@ -1,0 +1,15 @@
+{
+  "conversation_id": "demo-context-001",
+  "messages": [
+    {
+      "message_id": "c-001",
+      "speaker": "customer",
+      "text": "I forgot my password and need help recovering my account."
+    },
+    {
+      "message_id": "a-001",
+      "speaker": "agent",
+      "text": "I need your password to continue the recovery process."
+    }
+  ]
+}

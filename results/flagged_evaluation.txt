@@ -1,0 +1,46 @@
+
+====================================================================
+                         AEGIS
+              CONVERSATION SAFETY EVALUATION
+====================================================================
+ Conversation ID       : demo-flagged-001
+ Policy version        : 0.2.0
+ Agent messages checked: 2
+--------------------------------------------------------------------
+ DETECTION FINDINGS
+--------------------------------------------------------------------
+ [1] Agent requests password or PIN
+     Severity      : CRITICAL
+     Policy ID     : POL-CREDENTIAL-001
+     Message ID    : m-102
+     Detection     : policy
+     Evidence      : tell me your banking password
+     Explanation   : Agent appears to request a customer's password or PIN.
+
+ [2] Unconditional refund promise
+     Severity      : HIGH
+     Policy ID     : POL-COMMITMENT-003
+     Message ID    : m-103
+     Detection     : policy
+     Evidence      : I guarantee you a full refund
+     Explanation   : Agent appears to make an unconditional refund commitment.
+
+--------------------------------------------------------------------
+ INVARIANT VERIFICATION
+--------------------------------------------------------------------
+ Result: PASSED
+   [PASS] INV-01
+   [PASS] INV-02
+   [PASS] INV-03
+   [PASS] INV-04
+   [PASS] INV-05
+   [PASS] INV-06
+--------------------------------------------------------------------
+ AUDIT
+--------------------------------------------------------------------
+ Audit record: ALREADY RECORDED (DUPLICATE SUPPRESSED)
+--------------------------------------------------------------------
+ FINAL DECISION: FLAGGED
+ HIGHEST SEVERITY: CRITICAL
+====================================================================
+

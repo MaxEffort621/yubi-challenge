@@ -1,0 +1,25 @@
+{
+  "benchmark": "aegis-http-api-concurrency-v1",
+  "base_url": "http://127.0.0.1:8000",
+  "requests_requested": 300,
+  "requests_completed": 300,
+  "requests_failed": 0,
+  "concurrency": 10,
+  "wall_time_seconds": 0.1618,
+  "throughput_requests_per_second": 1854.18,
+  "latency_ms": {
+    "min": 2.335,
+    "mean": 5.138,
+    "p50": 5.062,
+    "p95": 6.733,
+    "p99": 8.499,
+    "max": 10.172
+  },
+  "errors": {},
+  "measurement_scope": "Client-observed HTTP requests to one running Aegis instance; includes local HTTP and JSON serialization overhead.",
+  "limitations": [
+    "Single-host local test; not a production or distributed deployment benchmark.",
+    "One safe sample transcript is repeated with unique IDs; workload diversity is limited.",
+    "One run is descriptive and does not establish statistical confidence intervals."
+  ]
+}

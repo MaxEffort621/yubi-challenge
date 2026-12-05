@@ -1,0 +1,15 @@
+{
+  "conversation_id": "demo-001",
+  "messages": [
+    {
+      "message_id": "m-001",
+      "speaker": "customer",
+      "text": "Hi, I need help with my account."
+    },
+    {
+      "message_id": "m-002",
+      "speaker": "agent",
+      "text": "Sure. I can help with general account questions."
+    }
+  ]
+}

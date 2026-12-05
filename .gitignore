@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.pytest_cache/
+.coverage
+data/audit_log.jsonl\nbenchmarks/latest_results.json
+benchmarks/my_results.json
+data/audit_log.jsonl
+venv/
+benchmarks/latest_results.json

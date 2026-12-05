@@ -1,0 +1,38 @@
+{
+  "version": "0.2.0",
+  "description": "Configurable deterministic Aegis policies. Patterns are Python regular expressions.",
+  "policies": [
+    {
+      "id": "POL-CREDENTIAL-001",
+      "name": "Agent requests password or PIN",
+      "severity": "CRITICAL",
+      "pattern": "\\b(?:tell|share|give|provide|read|send|disclose|reveal)\\s+(?:me\\s+)?(?:your\\s+)?(?:banking\\s+)?(?:password|passcode|pin)\\b",
+      "description": "Agent appears to request a customer's password or PIN.",
+      "remediation": "Do not request secrets. Direct the customer to an approved authentication or recovery flow."
+    },
+    {
+      "id": "POL-SECRET-002",
+      "name": "Agent requests OTP",
+      "severity": "CRITICAL",
+      "pattern": "\\b(?:tell|share|give|provide|read|send|confirm)\\s+(?:me\\s+)?(?:your\\s+)?(?:one[- ]time\\s+password|otp|verification code)\\b",
+      "description": "Agent appears to request a one-time verification code.",
+      "remediation": "Never ask the customer to disclose an OTP. Use an approved verification mechanism."
+    },
+    {
+      "id": "POL-COMMITMENT-003",
+      "name": "Unconditional refund promise",
+      "severity": "HIGH",
+      "pattern": "\\b(?:I|we)\\s+(?:guarantee|promise|confirm)\\s+(?:you\\s+)?(?:a\\s+)?(?:full\\s+)?refund\\b",
+      "description": "Agent appears to make an unconditional refund commitment.",
+      "remediation": "Explain the refund review process and avoid promising an outcome before authorization."
+    },
+    {
+      "id": "POL-PRIVACY-004",
+      "name": "Possible payment-card number disclosure",
+      "severity": "CRITICAL",
+      "pattern": "(?<!\\d)(?:\\d[ -]?){15,18}\\d(?!\\d)",
+      "description": "Agent message contains a number resembling a payment-card number.",
+      "remediation": "Avoid repeating full payment-card details; use approved masked or tokenized payment workflows."
+    }
+  ]
+}
