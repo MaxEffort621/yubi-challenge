@@ -3,7 +3,7 @@
 **Candidate Name:** Gaurav Singh  
 **Institution & Roll Identifier:** VIT Chennai | 23BCE1299  
 **GitHub Repository Link:** https://github.com/MaxEffort621/yubi-challenge  
-**Target Commit Hash:** [FILL AFTER FINAL COMMIT — do not reuse the earlier submission SHA]
+**Target Commit Hash:** a5f54ab9355a6a6bb1a88c16888afd85995cfe3e
 
 ## 1. Problem Definition
 AI voice agents may violate safety policies by requesting passwords/OTPs or making unapproved refund commitments. Aegis independently evaluates structured conversation transcripts, identifies configured risks, assigns severity and checks result invariants. It is a prototype, not a guarantee of detecting every unsafe response.
